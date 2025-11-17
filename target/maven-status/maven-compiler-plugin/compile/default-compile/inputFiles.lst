@@ -1,6 +1,7 @@
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/EspeciesInvasorasApplication.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/config/CorsConfig.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/config/RepositoryConfig.java
+/home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/AuditoriaController.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/EspecieController.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/EspecieImpactoController.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/EspecieMetodoControlController.java
@@ -8,6 +9,7 @@
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/ImpactoController.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/MetodoControlController.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/UbicacionController.java
+/home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/controllers/VistasController.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/models/Especie.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/models/EspecieImpacto.java
 /home/francisco/Desktop/U/Semestre VI/Bases II/Proyecto_BasesII/src/main/java/com/example/especiesinvasoras/models/EspecieImpactoId.java

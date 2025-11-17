@@ -199,3 +199,37 @@
     padding: 8px;
   }
 }
+
+/* ...existing code... */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  border-radius: 8px;
+  color: white;
+}
+
+.admin-header h1 {
+  margin: 0;
+  color: white;
+}
+
+.admin-header .btn-logout {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 1px solid white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.admin-header .btn-logout:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ...existing code... */

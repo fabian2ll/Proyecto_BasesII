@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { especieAPI } from '../../services/api';
 import './EspecieList.css';
 
-function EspecieList() {
+function EspecieList({ onLogout }) {
   const [especies, setEspecies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -78,7 +78,12 @@ function EspecieList() {
 
   return (
     <div className="especie-container">
-      <h1>Gestión de Especies Invasoras</h1>
+      <div className="admin-header">
+        <h1>👨‍💼 Gestión de Especies Invasoras - Administrador</h1>
+        {onLogout && (
+          <button onClick={onLogout} className="btn-logout">Cerrar Sesión</button>
+        )}
+      </div>
 
       {error && <div className="error-message">{error}</div>}
 

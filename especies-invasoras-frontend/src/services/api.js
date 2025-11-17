@@ -69,4 +69,27 @@ export const especieMetodoControlAPI = {
     api.delete(`/especieMetodoControl/delete/${idEspecie}/${idMetodo}`),
 };
 
+// Auditoría API
+export const auditoriaAPI = {
+  getAuditoriaEspecie: () => api.get('/auditoria/especie'),
+  getAuditoriaUbicacion: () => api.get('/auditoria/ubicacion'),
+  getAuditoriaImpacto: () => api.get('/auditoria/impacto'),
+  getAuditoriaMetodoControl: () => api.get('/auditoria/metodoControl'),
+  getAuditoriaEspecieUbicacion: () => api.get('/auditoria/especieUbicacion'),
+  getAuditoriaEspecieImpacto: () => api.get('/auditoria/especieImpacto'),
+  getAuditoriaEspecieMetodoControl: () => api.get('/auditoria/especieMetodoControl'),
+  getTodasAuditorias: () => api.get('/auditoria/todas'),
+};
+
+// Vistas API
+export const vistasAPI = {
+  getEspeciesUbicaciones: () => api.get('/vistas/especies-ubicaciones'),
+  getEspeciesImpactos: () => api.get('/vistas/especies-impactos'),
+  getEspeciesMetodosControl: () => api.get('/vistas/especies-metodos-control'),
+  getImpactosEspecie: () => api.get('/vistas/impactos-especie'),
+  getResumenEspeciesUbicacion: () => api.get('/vistas/resumen-especies-ubicacion'),
+  getReporteCompleto: () => api.get('/vistas/reporte-completo'),
+  getEspeciesAltoRiesgo: () => api.get('/vistas/especies-alto-riesgo'),
+};
+
 export default api;
