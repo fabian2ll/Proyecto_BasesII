@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Login from './components/Auth/Login';
-import EspecieList from './components/Especie/EspecieList';
+import AdminDashboard from './components/Admin/AdminDashboard';
 import AuditorDashboard from './components/Auditor/AuditorDashboard';
 import ViewerDashboard from './components/Viewer/ViewerDashboard';
 import './App.css';
@@ -22,7 +22,7 @@ function App() {
 
   return (
     <div className="App">
-      {userType === 'admin' && <EspecieList onLogout={handleLogout} />}
+      {userType === 'admin' && <AdminDashboard onLogout={handleLogout} />}
       {userType === 'auditor' && <AuditorDashboard onLogout={handleLogout} />}
       {userType === 'viewer' && <ViewerDashboard onLogout={handleLogout} />}
     </div>
