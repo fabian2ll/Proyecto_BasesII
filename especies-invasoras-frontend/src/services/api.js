@@ -9,6 +9,105 @@ const api = axios.create({
   },
 });
 
+// iNaturalist API for species images
+export const iNaturalistAPI = {
+  searchSpecies: async (scientificName) => {
+    try {
+      const response = await axios.get('https://api.inaturalist.org/v1/taxa', {
+        params: {
+          q: scientificName,
+          locale: 'es',
+          per_page: 1
+        }
+      });
+      
+      if (response.data.results && response.data.results.length > 0) {
+        const taxon = response.data.results[0];
+        return {
+          imageUrl: taxon.default_photo?.medium_url || taxon.default_photo?.url,
+          thumbnailUrl: taxon.default_photo?.square_url,
+          attribution: taxon.default_photo?.attribution,
+          commonName: taxon.preferred_common_name,
+          wikiUrl: taxon.wikipedia_url
+        };
+      }
+      return null;
+    } catch (error) {
+      console.error('Error fetching from iNaturalist:', error);
+      return null;
+    }
+  }
+};
+
+// GBIF API (Global Biodiversity Information Facility)
+export const gbifAPI = {
+  searchSpecies: async (scientificName) => {
+    try {
+      const response = await axios.get('https://api.gbif.org/v1/species/match', {
+        params: {
+          name: scientificName,
+          verbose: true
+        }
+      });
+      
+      if (response.data.usageKey) {
+        const mediaResponse = await axios.get(`https://api.gbif.org/v1/species/${response.data.usageKey}/media`);
+        if (mediaResponse.data.results && mediaResponse.data.results.length > 0) {
+          const image = mediaResponse.data.results[0];
+          return {
+            imageUrl: image.identifier,
+            thumbnailUrl: image.identifier,
+            attribution: image.creator || image.publisher,
+            license: image.license
+          };
+        }
+      }
+      return null;
+    } catch (error) {
+      console.error('Error fetching from GBIF:', error);
+      return null;
+    }
+  }
+};
+
+// Wikimedia Commons API
+export const wikimediaAPI = {
+  searchImage: async (scientificName) => {
+    try {
+      const response = await axios.get('https://commons.wikimedia.org/w/api.php', {
+        params: {
+          action: 'query',
+          format: 'json',
+          prop: 'pageimages|info',
+          generator: 'search',
+          gsrsearch: scientificName,
+          gsrlimit: 1,
+          piprop: 'original|thumbnail',
+          pithumbsize: 500,
+          origin: '*'
+        }
+      });
+      
+      if (response.data.query && response.data.query.pages) {
+        const pages = Object.values(response.data.query.pages);
+        if (pages.length > 0 && pages[0].original) {
+          return {
+            imageUrl: pages[0].original.source,
+            thumbnailUrl: pages[0].thumbnail?.source,
+            pageUrl: pages[0].fullurl
+          };
+        }
+      }
+      return null;
+    } catch (error) {
+      console.error('Error fetching from Wikimedia:', error);
+      return null;
+    }
+  }
+};
+
+
+
 // Especie API
 export const especieAPI = {
   getAll: () => api.get('/especie/findAll'),

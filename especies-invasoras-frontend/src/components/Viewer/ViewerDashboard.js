@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { especieAPI, vistasAPI } from '../../services/api';
+import SpeciesImage from '../Especie/SpeciesImage';
 import './ViewerDashboard.css';
 
 function ViewerDashboard({ onLogout }) {
@@ -53,15 +54,23 @@ function ViewerDashboard({ onLogout }) {
       <div className="especies-grid">
         {filteredEspecies.map(especie => (
           <div key={especie.idEspecie} className="especie-card">
-            <h3><em>{especie.nombreCientifico}</em></h3>
-            <p className="nombre-comun">{especie.nombreComun || 'Sin nombre común'}</p>
-            <div className="especie-badge">{especie.tipo}</div>
-            <div className="especie-id">ID: {especie.idEspecie}</div>
+            <SpeciesImage 
+              scientificName={especie.nombreCientifico}
+              tipo={especie.tipo}
+              size="medium"
+            />
+            <div className="card-body">
+              <h3><em>{especie.nombreCientifico}</em></h3>
+              <p className="nombre-comun">{especie.nombreComun || 'Sin nombre común'}</p>
+              <div className="especie-badge">{especie.tipo}</div>
+              <div className="especie-id">ID: {especie.idEspecie}</div>
+            </div>
           </div>
         ))}
       </div>
     </div>
   );
+
 
   const renderReporteCompleto = () => (
     <div className="view-content">
