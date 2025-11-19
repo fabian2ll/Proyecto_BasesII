@@ -1,35 +1,37 @@
 .auditor-dashboard {
   min-height: 100vh;
-  background-color: #f5f7fa;
+  background-color: #f0f2f5;
 }
 
 .dashboard-header {
-  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+  background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
   color: white;
   padding: 20px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 .dashboard-header h1 {
   margin: 0;
   font-size: 24px;
+  font-weight: 600;
 }
 
 .btn-logout {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
   color: white;
-  border: 1px solid white;
+  border: 1px solid rgba(255,255,255,0.2);
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
+  font-size: 14px;
 }
 
 .btn-logout:hover {
-  background: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.2);
 }
 
 .auditor-content {
@@ -38,16 +40,21 @@
 }
 
 .audit-sidebar {
-  width: 250px;
-  background: white;
+  width: 260px;
+  background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
   padding: 20px;
-  box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  position: fixed;
+  height: calc(100vh - 64px);
 }
 
 .audit-sidebar h3 {
   margin-top: 0;
-  color: #2c3e50;
+  color: white;
   margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .audit-sidebar nav {
@@ -61,29 +68,32 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.8);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s;
   text-align: left;
   font-size: 14px;
+  border-left: 3px solid transparent;
 }
 
 .sidebar-btn:hover {
-  background: #e3f2fd;
-  border-color: #2196F3;
+  background: rgba(255,255,255,0.1);
+  color: white;
 }
 
 .sidebar-btn.active {
-  background: #2196F3;
+  background: rgba(255,255,255,0.15);
   color: white;
-  border-color: #2196F3;
+  border-left-color: #4CAF50;
+  font-weight: 600;
 }
 
 .badge {
-  background: #e0e0e0;
-  color: #666;
+  background: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.9);
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 12px;
@@ -96,8 +106,10 @@
 }
 
 .audit-main {
+  margin-left: 260px;
   flex: 1;
   padding: 30px;
+  min-height: 100vh;
 }
 
 .audit-header {
@@ -110,6 +122,8 @@
 .audit-header h2 {
   color: #2c3e50;
   margin: 0;
+  font-size: 22px;
+  font-weight: 600;
 }
 
 .btn-refresh {
@@ -117,19 +131,22 @@
   color: white;
   border: none;
   padding: 10px 16px;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
+  font-weight: 500;
 }
 
 .btn-refresh:hover {
   background: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
 }
 
 .audit-table-container {
   background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   overflow-x: auto;
   margin-bottom: 20px;
 }
@@ -176,8 +193,8 @@
 .stat-card {
   background: white;
   padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .stat-card h4 {
@@ -190,7 +207,7 @@
 .stat-number {
   font-size: 32px;
   font-weight: 700;
-  color: #2196F3;
+  color: #2a5298;
   margin: 0;
 }
 

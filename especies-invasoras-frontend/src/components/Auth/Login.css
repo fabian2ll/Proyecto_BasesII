@@ -3,7 +3,7 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
   padding: 20px;
 }
 
@@ -52,18 +52,18 @@
 }
 
 .btn-user-type.admin:hover {
-  border-color: #4CAF50;
-  background: #f1f8f4;
-}
-
-.btn-user-type.auditor:hover {
-  border-color: #2196F3;
+  border-color: #2a5298;
   background: #e3f2fd;
 }
 
+.btn-user-type.auditor:hover {
+  border-color: #1e3c72;
+  background: #e8eaf6;
+}
+
 .btn-user-type.viewer:hover {
-  border-color: #FF9800;
-  background: #fff3e0;
+  border-color: #4CAF50;
+  background: #f1f8f4;
 }
 
 .btn-user-type .icon {
